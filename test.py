@@ -26,8 +26,6 @@ if __name__ == '__main__':
     load_model_file = "./checkpoints/weights/checkpoint_best.pth"
     data_size = len(test_dl)
     model, criterion = build_model(args)
-    model.cuda()
-    model.eval()
     state_dict = torch.load(load_model_file)
     model.load_state_dict(state_dict["model"])
     model.to(device)
